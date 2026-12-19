@@ -29,6 +29,14 @@ sha256  2f2e8a432d40841280def399d8413b77fffeddb42159dbf7f660a0526458dd22
 > 该 APK 使用 **Android Debug 证书**签名（上游在没有 `key.properties` 时就是回落到 debug 签名）。
 > 因为签名和官方包不同，两者不能互相覆盖安装。
 
+## 实测
+
+- ✅ **MuMu 模拟器**：安装后正常启动、能进会话、能跑命令（首次解压 rootfs 约 1~3 分钟）
+- ✅ Android Studio 官方 x86_64 模拟器（AVD，API 30+）
+- ❌ arm64 真机（绝大多数手机）：架构不匹配，装不上
+
+> MuMu 直接用窗口拖拽 APK 即可安装；如果提示签名冲突，先在 MuMu 的应用管理里卸载旧版。
+
 ## 构建方法
 
 完整的跨机编译流程（Linux 上编 runtime、Windows 上出 APK）见 [docs/BUILD.md](docs/BUILD.md)，
