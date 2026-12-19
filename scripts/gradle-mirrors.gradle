@@ -1,0 +1,41 @@
+// dl.google.com 在国内/VPN 下都超时，把 Google Maven 流量统一导到阿里云镜像。
+// 只注入 settings 级仓库 + 主构建的 project 级仓库；includeBuild 的独立构建
+// （Flutter Gradle 插件）使用 FAIL_ON_PROJECT_REPOS，绝不能往它的 project 级塞仓库。
+def mirrors = [
+    'https://maven.aliyun.com/repository/google',
+    'https://maven.aliyun.com/repository/central',
+    'https://maven.aliyun.com/repository/gradle-plugin'
+]
+
+beforeSettings { settings ->
+    settings.pluginManagement {
+        repositories {
+            mirrors.each { m -> maven { url = m } }
+            google()
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+    settings.dependencyResolutionManagement {
+        repositories {
+            mirrors.each { m -> maven { url = m } }
+            google()
+            mavenCentral()
+        }
+    }
+}
+
+gradle.allprojects { p ->
+    if (p.gradle.parent == null) {
+        p.buildscript.repositories {
+            mirrors.each { m -> maven { url = m } }
+            google()
+            mavenCentral()
+        }
+        p.repositories {
+            mirrors.each { m -> maven { url = m } }
+            google()
+            mavenCentral()
+        }
+    }
+}
